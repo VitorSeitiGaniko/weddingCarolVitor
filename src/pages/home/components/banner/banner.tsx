@@ -57,7 +57,7 @@ const Banner = () => {
           preload='auto'
           className='absolute inset-0 w-full h-full object-cover'
         ></video>
-        <div className='absolute inset-0 bg-white/46'></div>
+        <div className='absolute inset-0 bg-white/48'></div>
       </div>
 
       <div
