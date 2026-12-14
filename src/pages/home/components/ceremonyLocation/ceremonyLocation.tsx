@@ -1,6 +1,7 @@
 /* ----------------------------------------------------------------
    Edite aqui os dados do local da cerimônia.
    ---------------------------------------------------------------- */
+import { motion } from 'framer-motion';
 const LOCAL = {
   nome: 'Recanto Real',
   endereco: 'Via Berlim, 625 - Chácaras Novo Hamburgo, Campo Limpo Paulista - SP',
@@ -52,12 +53,32 @@ const CeremonyLocation = () => {
       aria-label='Local e horário da cerimônia'
       className='border-t border-line px-6 py-16 text-center sm:py-20'
     >
-      <p className='mb-4 font-sans text-xs font-medium uppercase tracking-[4px] text-accent'>Cerimônia</p>
-      <h2 className='font-heading font-medium tracking-tight text-ink text-[clamp(30px,5vw,46px)]'>
+      <motion.p
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.8, ease: 'easeOut' }}
+        className='mb-4 font-sans text-xs font-medium uppercase tracking-[4px] text-accent'
+      >
+        Cerimônia
+      </motion.p>
+      <motion.h2
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.8, ease: 'easeOut' }}
+        className='font-heading font-medium tracking-tight text-ink text-[clamp(30px,5vw,46px)]'
+      >
         Onde vamos celebrar
-      </h2>
+      </motion.h2>
 
-      <div className='mx-auto mt-10 max-w-[560px] rounded-2xl border border-line bg-card px-7 py-9 shadow-soft'>
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 1.6, ease: 'easeOut' }}
+        className='mx-auto mt-10 max-w-[560px] rounded-2xl border border-line bg-card px-7 py-9 shadow-soft'
+      >
         <div className='flex flex-col items-center gap-3'>
           <span className='text-accent'>
             <PinIcon />
@@ -87,7 +108,7 @@ const CeremonyLocation = () => {
         >
           Ver no mapa
         </a>
-      </div>
+      </motion.div>
     </section>
   );
 };

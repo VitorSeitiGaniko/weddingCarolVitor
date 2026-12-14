@@ -1,6 +1,7 @@
 /* ----------------------------------------------------------------
    Edite aqui os marcos da nossa história.
    ---------------------------------------------------------------- */
+import { motion, type Variants } from 'framer-motion';
 import {
   ImagePrimeiroEncontro,
   ImageCasamento,
@@ -43,17 +44,43 @@ const MOMENTOS: { ano: string; titulo: string; descricao: string; imagem?: strin
   },
 ];
 
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      delayChildren: 0.2, // espera 200ms antes do 1º bloco
+      staggerChildren: 0.15, // intervalo de 150ms entre cada bloco
+    },
+  },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: 'easeOut' },
+  },
+};
+
 const Story = () => {
   return (
     <section aria-label='Nossa história' className='border-t border-line bg-sand px-6 py-16 sm:py-20'>
-      <div className='text-center'>
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.8, ease: 'easeOut' }}
+        className='text-center'
+      >
         <p className='mb-4 font-sans text-xs font-medium uppercase tracking-[4px] text-accent'>
           Nossa História
         </p>
         <h2 className='font-heading font-medium tracking-tight text-ink text-[clamp(30px,5vw,46px)]'>
           De onde viemos até aqui
         </h2>
-      </div>
+      </motion.div>
 
       <ol className='relative mx-auto mt-12 max-w-[760px]'>
         {/* Linha central / lateral */}
@@ -66,8 +93,16 @@ const Story = () => {
           const ladoEsquerdo = index % 2 === 0;
 
           return (
-            <li
+            <motion.li
               key={momento.ano}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.35, margin: '0px 0px -120px 0px' }}
+              transition={{
+                duration: 0.7 + index * 0.2, // 0.7s, 0.9s, 1.1s, 1.3s
+                delay: 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className={`relative mb-12 pl-12 last:mb-0 sm:grid sm:grid-cols-2 sm:items-center sm:gap-6 sm:pl-0 ${
                 ladoEsquerdo ? 'sm:text-right' : 'sm:text-left'
               }`}
@@ -101,7 +136,7 @@ const Story = () => {
                   <img src={momento.imagem} alt={momento.alt} className='block h-auto w-full' />
                 </div>
               )}
-            </li>
+            </motion.li>
           );
         })}
       </ol>

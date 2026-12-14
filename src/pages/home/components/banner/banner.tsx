@@ -24,7 +24,7 @@ const Banner = () => {
 
   return (
     <section
-      className={`relative min-h-screen flex flex-col items-center justify-center py-8 px-6 overflow-hidden bg-background transition-opacity duration-4000 ease-in-out ${!showInviteScreem ? 'opacity-100' : 'opacity-0'}`}
+      className={`relative h-dvh flex flex-col items-center justify-center py-8 px-6 overflow-hidden bg-background transition-opacity duration-4000 ease-in-out ${!showInviteScreem ? 'opacity-100' : 'opacity-0'}`}
     >
       {/* Botão de indicação de scroll (canto inferior esquerdo) */}
       <button
@@ -61,7 +61,7 @@ const Banner = () => {
       </div>
 
       <div
-        className={`text-center z-10 my-[200px] transition-opacity duration-4500 ease-in-out ${!showInviteScreem ? 'opacity-100' : 'opacity-0'}`}
+        className={`text-center z-10 transition-opacity duration-4500 ease-in-out ${!showInviteScreem ? 'opacity-100' : 'opacity-0'}`}
       >
         <p className='mb-9 font-sans text-base font-medium uppercase tracking-[4px] text-[#502b13]'>
           Vamos nos casar
