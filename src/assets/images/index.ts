@@ -24,6 +24,7 @@ import ImageGiftDj from './gift_dj.webp';
 import ImageDrinks from './gift_drinks.png';
 import ImageGiftResort from './gift_resort.jpg';
 import ImageGiftPhoto from './gift_photo.jfif';
+import ImageGlasses from './image_glasses.jpeg';
 
 export {
   ImagePrimeiroEncontro,
@@ -52,4 +53,5 @@ export {
   ImageDrinks,
   ImageGiftResort,
   ImageGiftPhoto,
+  ImageGlasses,
 };

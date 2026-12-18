@@ -7,6 +7,7 @@ import {
   PaymentPending,
   PaymentRedirect,
   Checkout,
+  Test,
 } from './pages';
 
 function AppContent() {
@@ -20,6 +21,7 @@ function AppContent() {
         <Route path='wedding-list/success' element={<PaymentSuccess />} />
         <Route path='wedding-list/failure' element={<PaymentFailure />} />
         <Route path='wedding-list/pending' element={<PaymentPending />} />
+        <Route path='test' element={<Test />} />
       </Routes>
     </>
   );
